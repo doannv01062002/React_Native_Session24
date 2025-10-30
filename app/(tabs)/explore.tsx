@@ -1,112 +1,104 @@
-import { Image } from 'expo-image';
-import { Platform, StyleSheet } from 'react-native';
-
-import { Collapsible } from '@/components/ui/collapsible';
-import { ExternalLink } from '@/components/external-link';
 import ParallaxScrollView from '@/components/parallax-scroll-view';
-import { ThemedText } from '@/components/themed-text';
-import { ThemedView } from '@/components/themed-view';
-import { IconSymbol } from '@/components/ui/icon-symbol';
-import { Fonts } from '@/constants/theme';
+import MaterialCommunityIcons from '@expo/vector-icons/MaterialCommunityIcons';
+import { Text, TouchableOpacity, View } from 'react-native';
 
-export default function TabTwoScreen() {
+export default function ExploreScreen() {
   return (
-    <ParallaxScrollView
-      headerBackgroundColor={{ light: '#D0D0D0', dark: '#353636' }}
+    <ParallaxScrollView headerBackgroundColor={{ light: '#26a8e7', dark: '#26a8e7' }}
       headerImage={
-        <IconSymbol
-          size={310}
-          color="#808080"
-          name="chevron.left.forwardslash.chevron.right"
-          style={styles.headerImage}
-        />
+        <View className="h-[220px] bg-[#26a8e7] px-4 pt-8">
+          <View className="flex-row items-center">
+            <View className="flex-1">
+                <View className="flex-row items-center bg-white rounded-xl px-3 py-2">
+                  <MaterialCommunityIcons name="magnify" size={18} color="#9ca3af" />
+                  <Text className="text-gray-400 ml-2">Tìm kiếm</Text>
+                </View>
+            </View>
+            <View className="flex-row items-center ml-3 space-x-3">
+              <TouchableOpacity>
+                <MaterialCommunityIcons name="qrcode-scan" size={22} color="#fff" />
+              </TouchableOpacity>
+              <TouchableOpacity>
+                <MaterialCommunityIcons name="plus-box" size={24} color="#fff" />
+              </TouchableOpacity>
+            </View>
+          </View>
+
+          <View className="mt-4">
+            <View className="flex-row justify-between">
+              <Text className="text-white font-semibold">Tiện ích cho bạn</Text>
+              <Text className="text-white/80">Xem thêm</Text>
+            </View>
+
+            <View className="mt-3 flex-row flex-wrap justify-between">
+              {[
+                { label: 'Shop', icon: 'cart-outline' },
+                { label: 'Home & Car', icon: 'home-outline' },
+                { label: 'Sticker', icon: 'sticker-emoji' },
+                { label: 'eGovernment', icon: 'domain' },
+                { label: 'Ví ZaloPay', icon: 'wallet-outline' },
+                { label: 'Nạp tiền ĐT', icon: 'cellphone' },
+                { label: 'Trả Hóa Đơn', icon: 'file-document-outline' },
+                { label: 'Fiza', icon: 'dots-grid' },
+              ].map(({ label, icon }) => (
+                <TouchableOpacity key={label} className="w-1/4 items-center mb-3">
+                  <View className="w-14 h-14 bg-white/90 rounded-full items-center justify-center shadow-sm">
+                    <MaterialCommunityIcons name={icon as any} size={22} color="#3b82f6" />
+                  </View>
+                  <Text className="text-white text-xs mt-1 text-center">{label}</Text>
+                </TouchableOpacity>
+              ))}
+            </View>
+          </View>
+        </View>
       }>
-      <ThemedView style={styles.titleContainer}>
-        <ThemedText
-          type="title"
-          style={{
-            fontFamily: Fonts.rounded,
-          }}>
-          Explore
-        </ThemedText>
-      </ThemedView>
-      <ThemedText>This app includes example code to help you get started.</ThemedText>
-      <Collapsible title="File-based routing">
-        <ThemedText>
-          This app has two screens:{' '}
-          <ThemedText type="defaultSemiBold">app/(tabs)/index.tsx</ThemedText> and{' '}
-          <ThemedText type="defaultSemiBold">app/(tabs)/explore.tsx</ThemedText>
-        </ThemedText>
-        <ThemedText>
-          The layout file in <ThemedText type="defaultSemiBold">app/(tabs)/_layout.tsx</ThemedText>{' '}
-          sets up the tab navigator.
-        </ThemedText>
-        <ExternalLink href="https://docs.expo.dev/router/introduction">
-          <ThemedText type="link">Learn more</ThemedText>
-        </ExternalLink>
-      </Collapsible>
-      <Collapsible title="Android, iOS, and web support">
-        <ThemedText>
-          You can open this project on Android, iOS, and the web. To open the web version, press{' '}
-          <ThemedText type="defaultSemiBold">w</ThemedText> in the terminal running this project.
-        </ThemedText>
-      </Collapsible>
-      <Collapsible title="Images">
-        <ThemedText>
-          For static images, you can use the <ThemedText type="defaultSemiBold">@2x</ThemedText> and{' '}
-          <ThemedText type="defaultSemiBold">@3x</ThemedText> suffixes to provide files for
-          different screen densities
-        </ThemedText>
-        <Image
-          source={require('@/assets/images/react-logo.png')}
-          style={{ width: 100, height: 100, alignSelf: 'center' }}
-        />
-        <ExternalLink href="https://reactnative.dev/docs/images">
-          <ThemedText type="link">Learn more</ThemedText>
-        </ExternalLink>
-      </Collapsible>
-      <Collapsible title="Light and dark mode components">
-        <ThemedText>
-          This template has light and dark mode support. The{' '}
-          <ThemedText type="defaultSemiBold">useColorScheme()</ThemedText> hook lets you inspect
-          what the user&apos;s current color scheme is, and so you can adjust UI colors accordingly.
-        </ThemedText>
-        <ExternalLink href="https://docs.expo.dev/develop/user-interface/color-themes/">
-          <ThemedText type="link">Learn more</ThemedText>
-        </ExternalLink>
-      </Collapsible>
-      <Collapsible title="Animations">
-        <ThemedText>
-          This template includes an example of an animated component. The{' '}
-          <ThemedText type="defaultSemiBold">components/HelloWave.tsx</ThemedText> component uses
-          the powerful{' '}
-          <ThemedText type="defaultSemiBold" style={{ fontFamily: Fonts.mono }}>
-            react-native-reanimated
-          </ThemedText>{' '}
-          library to create a waving hand animation.
-        </ThemedText>
-        {Platform.select({
-          ios: (
-            <ThemedText>
-              The <ThemedText type="defaultSemiBold">components/ParallaxScrollView.tsx</ThemedText>{' '}
-              component provides a parallax effect for the header image.
-            </ThemedText>
-          ),
-        })}
-      </Collapsible>
+      <View className="gap-4">
+        {/* Lottery card */}
+        <View className="bg-[#fff3e6] rounded-2xl p-4 shadow-sm">
+          <View className="flex-row justify-between items-center">
+            <Text className="text-[#ff6b00] font-semibold">Dò vé số · Miền Nam</Text>
+            <Text className="text-[#999] text-sm">Xem chi tiết kết quả hôm nay</Text>
+          </View>
+          <View className="mt-3 bg-white/60 rounded-xl p-3">
+            {[
+              { name: 'Đà Lạt', num: '440765' },
+              { name: 'Tiền Giang', num: '864379' },
+              { name: 'Kiên Giang', num: '556519' },
+            ].map((row) => (
+              <View key={row.name} className="flex-row justify-between items-center py-2">
+                <Text className="text-[#333]">{row.name}</Text>
+                <Text className="text-[#e53e3e] font-semibold">{row.num}</Text>
+              </View>
+            ))}
+            <TouchableOpacity className="mt-2 bg-[#fdeacd] rounded-md py-2 items-center">
+              <Text className="text-[#b06b00]">Dò kết quả xổ số hằng ngày · Dò ngay</Text>
+            </TouchableOpacity>
+          </View>
+        </View>
+
+        {/* Nearby section */}
+        <View className="bg-white rounded-2xl p-4">
+          <Text className="text-gray-700 font-semibold mb-2">Món ngon gần bạn trên Zalo Connect</Text>
+          <View className="bg-gray-100 rounded-full px-3 py-2 flex-row items-center">
+            <Text className="text-gray-400">🔎</Text>
+            <Text className="text-gray-500 ml-2">Mật ong</Text>
+          </View>
+
+          <View className="mt-3 flex-row justify-between">
+            {['Gần bạn', 'Thực phẩm', 'Đồ ăn vặt', 'Đặc sản'].map((c) => (
+              <View key={c} className="items-center">
+                <View className="w-12 h-12 bg-gray-50 rounded-full items-center justify-center">
+                  <Text>🍽️</Text>
+                </View>
+                <Text className="text-xs mt-1">{c}</Text>
+              </View>
+            ))}
+          </View>
+        </View>
+
+        {/* Spacer to show tabs below */}
+        <View className="h-20" />
+      </View>
     </ParallaxScrollView>
   );
 }
-
-const styles = StyleSheet.create({
-  headerImage: {
-    color: '#808080',
-    bottom: -90,
-    left: -35,
-    position: 'absolute',
-  },
-  titleContainer: {
-    flexDirection: 'row',
-    gap: 8,
-  },
-});
